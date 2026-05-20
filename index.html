@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{
+    --brand:#1a3a2e;--brand2:#2e6b52;--accent:#e8a045;--accent2:#f5c882;
+    --bg:#f7f4ef;--white:#ffffff;--text:#1c1c1c;--muted:#6b7280;
+    --border:#e0dbd2;--card:#ffffff;--tag:#edf7f2;--tagtext:#1a4a32;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+  h1,h2,h3,.brand-text{font-family:'Playfair Display',serif}
+
+  /* NAV */
+  nav{background:var(--brand);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;position:sticky;top:0;z-index:100}
+  .nav-logo{color:var(--accent);font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px}
+  .nav-links{display:flex;gap:4px}
+  .nav-links button{background:none;border:none;color:rgba(255,255,255,0.75);padding:6px 12px;border-radius:6px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;transition:all .2s}
+  .nav-links button:hover,.nav-links button.active{color:#fff;background:rgba(255,255,255,0.12)}
+  .nav-cta{background:var(--accent);color:var(--brand);border:none;padding:7px 16px;border-radius:6px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;transition:all .2s}
+  .nav-cta:hover{background:var(--accent2)}
+
+  /* PAGES */
+  .page{display:none;animation:fadeIn .3s ease}
+  .page.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  /* HOME */
+  .hero{background:var(--brand);padding:4rem 2rem 3rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;top:-60px;right:-60px;width:300px;height:300px;border-radius:50%;background:rgba(232,160,69,0.08);pointer-events:none}
+  .hero::after{content:'';position:absolute;bottom:-80px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(46,107,82,0.3);pointer-events:none}
+  .hero h1{color:#fff;font-size:2.6rem;line-height:1.2;margin-bottom:1rem;position:relative;z-index:1}
+  .hero h1 span{color:var(--accent)}
+  .hero p{color:rgba(255,255,255,0.7);font-size:1.05rem;max-width:520px;margin:0 auto 2rem;position:relative;z-index:1}
+  .search-bar{display:flex;gap:8px;max-width:560px;margin:0 auto;position:relative;z-index:1}
+  .search-bar input{flex:1;padding:12px 16px;border-radius:8px;border:none;font-family:'DM Sans',sans-serif;font-size:14px;outline:none}
+  .search-bar button{background:var(--accent);border:none;padding:12px 20px;border-radius:8px;font-weight:500;cursor:pointer;color:var(--brand);font-family:'DM Sans',sans-serif;font-size:14px;white-space:nowrap}
+  .search-bar button:hover{background:var(--accent2)}
+
+  .stats-row{display:flex;justify-content:center;gap:3rem;background:var(--white);padding:1.5rem 2rem;border-bottom:1px solid var(--border)}
+  .stat-item{text-align:center}
+  .stat-num{font-size:1.6rem;font-weight:700;color:var(--brand2);font-family:'Playfair Display',serif}
+  .stat-label{font-size:12px;color:var(--muted)}
+
+  .section{padding:2.5rem 2rem;max-width:960px;margin:0 auto}
+  .section-title{font-size:1.4rem;color:var(--brand);margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between}
+  .see-all{font-size:13px;color:var(--brand2);cursor:pointer;font-family:'DM Sans',serif;font-weight:400}
+  .see-all:hover{text-decoration:underline}
+
+  /* JOB CARDS */
+  .job-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .job-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;cursor:pointer;transition:all .2s;position:relative}
+  .job-card:hover{border-color:var(--brand2);box-shadow:0 4px 20px rgba(26,58,46,0.1);transform:translateY(-2px)}
+  .job-card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+  .company-logo{width:40px;height:40px;border-radius:8px;background:var(--tag);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .job-badge{font-size:11px;background:var(--tag);color:var(--tagtext);padding:3px 8px;border-radius:20px;font-weight:500}
+  .job-badge.urgent{background:#fef3cd;color:#856404}
+  .job-title{font-size:15px;font-weight:500;color:var(--text);margin-bottom:4px}
+  .job-company{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .job-meta{display:flex;gap:12px;font-size:12px;color:var(--muted)}
+  .job-meta span{display:flex;align-items:center;gap:4px}
+  .job-salary{font-size:14px;font-weight:500;color:var(--brand2);margin-top:10px}
+
+  /* QUICK ACTIONS */
+  .quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:960px;margin:0 auto;padding:0 2rem 2rem}
+  .qa-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center;cursor:pointer;transition:all .2s}
+  .qa-card:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .qa-card:hover .qa-icon,.qa-card:hover .qa-label{color:#fff}
+  .qa-icon{font-size:28px;color:var(--brand2);margin-bottom:8px}
+  .qa-label{font-size:14px;font-weight:500;color:var(--text)}
+  .qa-sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+  /* FIND JOBS */
+  .filters-bar{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .filter-select{padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;background:var(--white);color:var(--text);outline:none;cursor:pointer}
+  .filter-select:focus{border-color:var(--brand2)}
+  .search-input-row{display:flex;gap:8px;flex:1;min-width:200px}
+  .search-input-row input{flex:1;padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;outline:none}
+  .search-input-row input:focus{border-color:var(--brand2)}
+  .filter-btn{background:var(--brand);color:#fff;border:none;padding:7px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer}
+
+  .jobs-list{max-width:960px;margin:0 auto;padding:1.5rem 2rem;display:flex;flex-direction:column;gap:12px}
+  .job-list-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;align-items:center;gap:16px;cursor:pointer;transition:all .2s}
+  .job-list-card:hover{border-color:var(--brand2);transform:translateX(4px)}
+  .job-list-info{flex:1}
+  .job-list-right{text-align:right;flex-shrink:0}
+  .apply-btn-sm{background:var(--brand);color:#fff;border:none;padding:7px 14px;border-radius:7px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif}
+  .apply-btn-sm:hover{background:var(--brand2)}
+
+  /* JOB DETAIL */
+  .detail-hero{background:var(--brand);padding:2.5rem 2rem;color:#fff}
+  .detail-hero h2{font-size:1.8rem;margin-bottom:8px}
+  .detail-company{font-size:1rem;color:rgba(255,255,255,0.7);margin-bottom:1rem}
+  .detail-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .detail-tag{background:rgba(255,255,255,0.15);color:#fff;padding:5px 12px;border-radius:20px;font-size:12px}
+  .detail-body{max-width:760px;margin:0 auto;padding:2rem}
+  .detail-section{margin-bottom:2rem}
+  .detail-section h3{font-size:1rem;font-weight:500;color:var(--brand);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+  .detail-section ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+  .detail-section ul li{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:var(--text)}
+  .detail-section ul li::before{content:'✓';color:var(--brand2);font-weight:700;flex-shrink:0}
+  .apply-big-btn{background:var(--brand);color:#fff;border:none;padding:14px 32px;border-radius:10px;font-size:16px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%;margin-top:1rem}
+  .apply-big-btn:hover{background:var(--brand2)}
+  .detail-sidebar{background:var(--tag);border-radius:12px;padding:1.25rem;margin-bottom:1.5rem}
+  .sidebar-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--border)}
+  .sidebar-row:last-child{border:none}
+  .sidebar-label{color:var(--muted)}
+  .sidebar-val{font-weight:500;color:var(--text)}
+
+  /* POST JOB */
+  .form-wrap{max-width:680px;margin:0 auto;padding:2rem}
+  .form-group{margin-bottom:1.25rem}
+  .form-group label{display:block;font-size:13px;font-weight:500;color:var(--brand);margin-bottom:6px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;background:var(--white);color:var(--text);outline:none;transition:border .2s}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--brand2)}
+  .form-group textarea{min-height:100px;resize:vertical}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .submit-btn{background:var(--brand);color:#fff;border:none;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;width:100%}
+  .submit-btn:hover{background:var(--brand2)}
+  .form-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:2rem;box-shadow:0 2px 16px rgba(0,0,0,0.04)}
+  .page-header{background:var(--brand);padding:1.75rem 2rem;color:#fff}
+  .page-header h2{font-size:1.5rem;margin-bottom:4px}
+  .page-header p{color:rgba(255,255,255,0.65);font-size:14px}
+
+  /* CATEGORIES */
+  .cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;max-width:960px;margin:0 auto;padding:2rem}
+  .cat-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:all .2s}
+  .cat-card:hover{background:var(--brand);border-color:var(--brand)}
+  .cat-card:hover .cat-icon,.cat-card:hover .cat-name,.cat-card:hover .cat-count{color:#fff}
+  .cat-icon{font-size:30px;color:var(--brand2);margin-bottom:10px}
+  .cat-name{font-size:14px;font-weight:500;color:var(--text);margin-bottom:4px}
+  .cat-count{font-size:12px;color:var(--muted)}
+
+  /* ABOUT */
+  .about-wrap{max-width:760px;margin:0 auto;padding:2.5rem 2rem}
+  .about-hero-block{background:var(--brand);color:#fff;border-radius:14px;padding:2.5rem;margin-bottom:2rem;position:relative;overflow:hidden}
+  .about-hero-block::after{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(232,160,69,0.15)}
+  .about-hero-block h2{font-size:1.6rem;margin-bottom:12px;position:relative;z-index:1}
+  .about-hero-block p{color:rgba(255,255,255,0.8);line-height:1.7;font-size:14px;position:relative;z-index:1}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:2rem}
+  .about-feature{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+  .about-feature .af-icon{font-size:24px;color:var(--brand2);margin-bottom:10px}
+  .about-feature h4{font-size:14px;font-weight:500;color:var(--brand);margin-bottom:6px}
+  .about-feature p{font-size:13px;color:var(--muted);line-height:1.6}
+  .team-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .team-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem;text-align:center}
+  .team-avatar{width:52px;height:52px;border-radius:50%;background:var(--tag);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--brand2);margin:0 auto 10px;font-family:'Playfair Display',serif}
+  .team-name{font-size:14px;font-weight:500;color:var(--text)}
+  .team-role{font-size:12px;color:var(--muted);margin-top:3px}
+
+  /* CONTACT */
+  .contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:2rem;max-width:900px;margin:0 auto;padding:2rem}
+  .contact-info{display:flex;flex-direction:column;gap:14px}
+  .contact-item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;align-items:flex-start;gap:12px}
+  .ci-icon{font-size:22px;color:var(--brand2);flex-shrink:0;margin-top:2px}
+  .ci-label{font-size:12px;color:var(--muted);margin-bottom:3px}
+  .ci-val{font-size:14px;font-weight:500;color:var(--text)}
+
+  /* AUTH */
+  .auth-wrap{max-width:440px;margin:2rem auto;padding:0 2rem}
+  .auth-tabs{display:flex;background:var(--white);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:1.5rem}
+  .auth-tab{flex:1;padding:10px;text-align:center;cursor:pointer;font-size:14px;font-weight:500;color:var(--muted);border:none;background:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+  .auth-tab.active{background:var(--brand);color:#fff}
+  .auth-role-tabs{display:flex;gap:8px;margin-bottom:1.25rem}
+  .role-tab{flex:1;padding:8px;border:1px solid var(--border);border-radius:8px;text-align:center;cursor:pointer;font-size:13px;color:var(--muted);background:none;font-family:'DM Sans',sans-serif;transition:all .2s}
+  .role-tab.active{border-color:var(--brand2);color:var(--brand);background:var(--tag)}
+  .divider{text-align:center;color:var(--muted);font-size:12px;margin:1rem 0;position:relative}
+  .divider::before,.divider::after{content:'';position:absolute;top:50%;width:42%;height:1px;background:var(--border)}
+  .divider::before{left:0}.divider::after{right:0}
+  .social-btn{width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--white);font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;color:var(--text);transition:all .2s}
+  .social-btn:hover{border-color:var(--brand2)}
+
+  /* SUCCESS TOAST */
+  .toast{position:fixed;bottom:24px;right:24px;background:var(--brand);color:#fff;padding:12px 20px;border-radius:10px;font-size:14px;z-index:1000;display:flex;align-items:center;gap:8px;animation:toastIn .3s ease;box-shadow:0 4px 20px rgba(0,0,0,0.2)}
+  @keyframes toastIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+  .back-btn{display:flex;align-items:center;gap:6px;background:none;border:1px solid rgba(255,255,255,0.3);color:#fff;padding:6px 12px;border-radius:7px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;margin-bottom:1rem;transition:all .2s}
+  .back-btn:hover{background:rgba(255,255,255,0.1)}
+  .back-btn-dark{display:flex;align-items:center;gap:6px;background:none;border:1px solid var(--border);color:var(--text);padding:6px 12px;border-radius:7px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;margin:1rem 2rem 0;transition:all .2s;width:fit-content}
+  .back-btn-dark:hover{background:var(--tag)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="goPage('home')">
+    <i class="ti ti-briefcase" aria-hidden="true"></i>
+    LocalJobs
+  </div>
+  <div class="nav-links">
+    <button onclick="goPage('home')" id="nav-home" class="active">Home</button>
+    <button onclick="goPage('jobs')" id="nav-jobs">Find Jobs</button>
+    <button onclick="goPage('categories')" id="nav-categories">Categories</button>
+    <button onclick="goPage('about')" id="nav-about">About</button>
+    <button onclick="goPage('contact')" id="nav-contact">Contact</button>
+  </div>
+  <div style="display:flex;gap:8px">
+    <button class="nav-cta" onclick="goPage('post')" style="background:rgba(255,255,255,0.12);color:#fff">Post a Job</button>
+    <button class="nav-cta" onclick="goPage('auth')">Sign In</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <h1>Find <span>Local Jobs</span><br>That Match You</h1>
+    <p>Connecting talent with opportunity — right in your community. Browse hundreds of local openings today.</p>
+    <div class="search-bar">
+      <input type="text" placeholder="Job title, skill, or keyword..." id="hero-search">
+      <select style="padding:12px;border:none;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;background:#fff;color:#1c1c1c">
+        <option>All Locations</option><option>Quetta</option><option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+      </select>
+      <button onclick="goPage('jobs')"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-item"><div class="stat-num">1,240+</div><div class="stat-label">Active Jobs</div></div>
+    <div class="stat-item"><div class="stat-num">380+</div><div class="stat-label">Companies Hiring</div></div>
+    <div class="stat-item"><div class="stat-num">8,500+</div><div class="stat-label">Job Seekers</div></div>
+    <div class="stat-item"><div class="stat-num">12</div><div class="stat-label">Job Categories</div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">
+      <span>Featured Jobs</span>
+      <span class="see-all" onclick="goPage('jobs')">See all jobs →</span>
+    </div>
+    <div class="job-grid" id="featured-jobs"></div>
+  </div>
+
+  <div style="max-width:960px;margin:0 auto;padding:0 2rem 1rem">
+    <div class="section-title"><span>Quick Access</span></div>
+  </div>
+  <div class="quick-actions">
+    <div class="qa-card" onclick="goPage('jobs')">
+      <div class="qa-icon"><i class="ti ti-search" aria-hidden="true"></i></div>
+      <div class="qa-label">Browse Jobs</div>
+      <div class="qa-sub">Filter & find your fit</div>
+    </div>
+    <div class="qa-card" onclick="goPage('post')">
+      <div class="qa-icon"><i class="ti ti-plus" aria-hidden="true"></i></div>
+      <div class="qa-label">Post a Job</div>
+      <div class="qa-sub">Reach local talent fast</div>
+    </div>
+    <div class="qa-card" onclick="goPage('categories')">
+      <div class="qa-icon"><i class="ti ti-category" aria-hidden="true"></i></div>
+      <div class="qa-label">Categories</div>
+      <div class="qa-sub">Browse by industry</div>
+    </div>
+  </div>
+</div>
+
+<!-- FIND JOBS -->
+<div id="page-jobs" class="page">
+  <div class="page-header">
+    <h2>Find Jobs</h2>
+    <p>Browse all available opportunities in your area</p>
+  </div>
+  <div class="filters-bar">
+    <div class="search-input-row">
+      <input type="text" placeholder="Search jobs..." id="job-search-input">
+    </div>
+    <select class="filter-select" id="filter-location">
+      <option>All Locations</option><option>Quetta</option><option>Karachi</option><option>Lahore</option><option>Islamabad</option>
+    </select>
+    <select class="filter-select" id="filter-category">
+      <option>All Categories</option><option>IT & Tech</option><option>Education</option><option>Government</option><option>Sales</option><option>Healthcare</option><option>Finance</option>
+    </select>
+    <select class="filter-select" id="filter-type">
+      <option>All Types</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Remote</option>
+    </select>
+    <button class="filter-btn"><i class="ti ti-adjustments-horizontal" aria-hidden="true"></i> Filter</button>
+  </div>
+  <div class="jobs-list" id="all-jobs-list"></div>
+</div>
+
+<!-- JOB DETAIL -->
+<div id="page-detail" class="page">
+  <div class="detail-hero">
+    <button class="back-btn" onclick="goPage('jobs')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back to Jobs</button>
+    <h2 id="d-title">Senior Software Engineer</h2>
+    <div class="detail-company" id="d-company">TechCorp • Quetta, Balochistan</div>
+    <div class="detail-tags" id="d-tags"></div>
+  </div>
+  <div style="max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 300px;gap:2rem;padding:2rem">
+    <div>
+      <div class="detail-section">
+        <h3>About the Role</h3>
+        <p style="font-size:14px;line-height:1.8;color:var(--muted)" id="d-desc"></p>
+      </div>
+      <div class="detail-section">
+        <h3>Requirements</h3>
+        <ul id="d-reqs"></ul>
+      </div>
+      <div class="detail-section">
+        <h3>What We Offer</h3>
+        <ul id="d-offers"></ul>
+      </div>
+      <button class="apply-big-btn" onclick="submitApplicationToSheet()">Apply Now</button>
+    </div>
+    <div>
+      <div class="detail-sidebar" id="d-sidebar"></div>
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem">
+        <div style="font-size:13px;font-weight:500;color:var(--brand);margin-bottom:10px">Share this job</div>
+        <div style="display:flex;gap:8px">
+          <button onclick="showToast('Link copied!')" style="flex:1;padding:7px;border:1px solid var(--border);border-radius:7px;background:none;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text)"><i class="ti ti-link" aria-hidden="true"></i> Copy</button>
+          <button onclick="showToast('Saved to bookmarks!')" style="flex:1;padding:7px;border:1px solid var(--border);border-radius:7px;background:none;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;color:var(--text)"><i class="ti ti-bookmark" aria-hidden="true"></i> Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POST JOB -->
+<div id="page-post" class="page">
+  <div class="page-header">
+    <h2>Post a Job</h2>
+    <p>Reach thousands of local job seekers — free to list</p>
+  </div>
+  <div class="form-wrap">
+    <div class="form-card">
+      <div style="font-size:1rem;font-weight:500;color:var(--brand);margin-bottom:1.5rem;font-family:'Playfair Display',serif">Job Details</div>
+      <div class="form-group"><label>Job Title *</label><input id="pj-title" type="text" placeholder="e.g. Marketing Manager"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Company Name *</label><input id="pj-company" type="text" placeholder="Your company name"></div>
+        <div class="form-group"><label>Location *</label><input id="pj-location" type="text" placeholder="City, Province"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Category *</label><select id="pj-category"><option>Select category</option><option>IT & Tech</option><option>Education</option><option>Government</option><option>Sales</option><option>Healthcare</option><option>Finance</option><option>Marketing</option></select></div>
+        <div class="form-group"><label>Job Type *</label><select id="pj-type"><option>Select type</option><option>Full-time</option><option>Part-time</option><option>Contract</option><option>Remote</option><option>Internship</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Salary (Min)</label><input id="pj-salary-min" type="text" placeholder="e.g. 50,000 PKR"></div>
+        <div class="form-group"><label>Salary (Max)</label><input id="pj-salary-max" type="text" placeholder="e.g. 80,000 PKR"></div>
+      </div>
+      <div class="form-group"><label>Job Description *</label><textarea id="pj-desc" placeholder="Describe the role, responsibilities, and what a typical day looks like..."></textarea></div>
+      <div class="form-group"><label>Requirements</label><textarea id="pj-reqs" placeholder="List key qualifications, experience, and skills required..."></textarea></div>
+
+      <div style="font-size:1rem;font-weight:500;color:var(--brand);margin:1.5rem 0 1rem;font-family:'Playfair Display',serif">Contact Details</div>
+      <div class="form-row">
+        <div class="form-group"><label>Contact Name</label><input id="pj-contact-name" type="text" placeholder="HR Manager"></div>
+        <div class="form-group"><label>Contact Email *</label><input id="pj-contact-email" type="email" placeholder="hr@company.com"></div>
+      </div>
+      <div class="form-group"><label>Application Deadline</label><input id="pj-deadline" type="date"></div>
+      <button class="submit-btn" onclick="submitJobToSheet()">Publish Job Listing</button>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div id="page-categories" class="page">
+  <div class="page-header">
+    <h2>Browse by Category</h2>
+    <p>Explore jobs across 12 industries and sectors</p>
+  </div>
+  <div class="cat-grid" id="cat-grid"></div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div style="max-width:760px;margin:0 auto;padding:2.5rem 2rem">
+    <div class="about-hero-block">
+      <h2>Our Mission</h2>
+      <p>LocalJobs was built to bridge the gap between talented job seekers and local employers. We believe every community deserves a dedicated platform that makes finding meaningful work — or the right hire — simple, fast, and accessible for everyone.</p>
+    </div>
+    <div style="margin-bottom:2rem">
+      <div class="section-title" style="margin-bottom:1rem">Why LocalJobs?</div>
+      <div class="about-grid">
+        <div class="about-feature"><div class="af-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div><h4>Hyper-local focus</h4><p>Every listing is tied to a real location so you find jobs you can actually commute to.</p></div>
+        <div class="about-feature"><div class="af-icon"><i class="ti ti-shield-check" aria-hidden="true"></i></div><h4>Verified employers</h4><p>All companies are verified before posting, so your applications reach real opportunities.</p></div>
+        <div class="about-feature"><div class="af-icon"><i class="ti ti-bolt" aria-hidden="true"></i></div><h4>Fast & free</h4><p>No paywalls, no complicated setup. Post or find a job in minutes, not hours.</p></div>
+        <div class="about-feature"><div class="af-icon"><i class="ti ti-users" aria-hidden="true"></i></div><h4>Built for communities</h4><p>Designed with smaller cities and underserved regions in mind, not just metro hubs.</p></div>
+      </div>
+    </div>
+    <div class="section-title" style="margin-bottom:1rem">The Team</div>
+    <div class="team-row">
+      <div class="team-card"><div class="team-avatar">AK</div><div class="team-name">Ahmed Khan</div><div class="team-role">Founder & CEO</div></div>
+      <div class="team-card"><div class="team-avatar">SR</div><div class="team-name">Sara Raza</div><div class="team-role">Head of Product</div></div>
+      <div class="team-card"><div class="team-avatar">OB</div><div class="team-name">Omar Baloch</div><div class="team-role">Community Lead</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="page-header">
+    <h2>Contact Us</h2>
+    <p>We're here to help — reach out any time</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="contact-item"><div class="ci-icon"><i class="ti ti-mail" aria-hidden="true"></i></div><div><div class="ci-label">Email</div><div class="ci-val">support@localjobs.pk</div></div></div>
+      <div class="contact-item"><div class="ci-icon"><i class="ti ti-phone" aria-hidden="true"></i></div><div><div class="ci-label">Phone</div><div class="ci-val">+92 81 234 5678</div></div></div>
+      <div class="contact-item"><div class="ci-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div><div><div class="ci-label">Office</div><div class="ci-val">Jinnah Road, Quetta, Balochistan</div></div></div>
+      <div class="contact-item"><div class="ci-icon"><i class="ti ti-clock" aria-hidden="true"></i></div><div><div class="ci-label">Hours</div><div class="ci-val">Mon–Fri, 9am–6pm PST</div></div></div>
+    </div>
+    <div class="form-card">
+      <div style="font-size:1rem;font-weight:500;color:var(--brand);margin-bottom:1.25rem;font-family:'Playfair Display',serif">Send a Message</div>
+      <div class="form-group"><label>Your Name</label><input id="ct-name" type="text" placeholder="Full name"></div>
+      <div class="form-group"><label>Email Address</label><input id="ct-email" type="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Subject</label><select id="ct-subject"><option>General Enquiry</option><option>Employer Support</option><option>Job Seeker Help</option><option>Report an Issue</option><option>Partnership</option></select></div>
+      <div class="form-group"><label>Message</label><textarea id="ct-message" placeholder="Tell us how we can help..."></textarea></div>
+      <button class="submit-btn" onclick="submitContactToSheet()">Send Message</button>
+    </div>
+  </div>
+</div>
+
+<!-- AUTH -->
+<div id="page-auth" class="page">
+  <div class="page-header">
+    <h2>Welcome Back</h2>
+    <p>Sign in or create your account to get started</p>
+  </div>
+  <div class="auth-wrap">
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tab-signin" onclick="switchAuth('signin')">Sign In</button>
+      <button class="auth-tab" id="tab-signup" onclick="switchAuth('signup')">Sign Up</button>
+    </div>
+    <div class="form-card">
+      <div id="role-row" class="auth-role-tabs" style="display:none">
+        <button class="role-tab active" onclick="setRole(this,'seeker')"><i class="ti ti-user" aria-hidden="true"></i> Job Seeker</button>
+        <button class="role-tab" onclick="setRole(this,'employer')"><i class="ti ti-building" aria-hidden="true"></i> Employer</button>
+      </div>
+      <div id="auth-name-row" class="form-row" style="display:none">
+        <div class="form-group"><label>First Name</label><input type="text" placeholder="Ahmed"></div>
+        <div class="form-group"><label>Last Name</label><input type="text" placeholder="Khan"></div>
+      </div>
+      <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-group"><label>Password</label><input type="password" placeholder="••••••••"></div>
+      <div id="confirm-row" class="form-group" style="display:none"><label>Confirm Password</label><input type="password" placeholder="••••••••"></div>
+      <button class="submit-btn" id="auth-submit-btn" onclick="showToast('Signed in successfully! Welcome back.')">Sign In</button>
+      <div class="divider">or continue with</div>
+      <div style="display:flex;gap:8px">
+        <button class="social-btn"><i class="ti ti-brand-google" aria-hidden="true"></i> Google</button>
+        <button class="social-btn"><i class="ti ti-brand-facebook" aria-hidden="true"></i> Facebook</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const jobs=[
+  {id:0,title:'Senior Software Engineer',company:'TechCorp',location:'Quetta',type:'Full-time',cat:'IT & Tech',salary:'80,000–120,000 PKR',logo:'💻',badge:'Remote OK',posted:'2 days ago',desc:'We are looking for a skilled software engineer to lead backend development of our customer platform. You will collaborate with cross-functional teams to design scalable systems.',reqs:['3+ years in Python or Node.js','Experience with REST APIs and databases','Strong communication skills','Bonus: React or Vue experience'],offers:['Competitive salary','Health insurance','Remote work option','Annual performance bonus'],deadline:'30 June 2025',experience:'3+ years',openings:2},
+  {id:1,title:'Primary School Teacher',company:'Quetta Public School',location:'Quetta',type:'Full-time',cat:'Education',salary:'35,000–45,000 PKR',logo:'📚',badge:'Urgent',posted:'1 day ago',desc:'Join our dedicated teaching staff to inspire young minds in grades 1–5. We value creativity, patience, and a passion for education.',reqs:['B.Ed or equivalent degree','1+ year classroom experience','Proficiency in Urdu and English','Patience and creativity'],offers:['Stable government-backed position','Paid summer holidays','Health coverage','Annual increments'],deadline:'15 June 2025',experience:'1+ years',openings:5},
+  {id:2,title:'Sales Representative',company:'Pak Telecom',location:'Lahore',type:'Full-time',cat:'Sales',salary:'40,000 + Commission',logo:'📞',badge:'',posted:'3 days ago',desc:'Drive sales growth by identifying and closing new business opportunities across the province. You will manage a portfolio of clients and meet monthly targets.',reqs:['2+ years in B2B or B2C sales','Strong negotiation skills','Valid driving license','Proficiency in CRM tools'],offers:['Base salary + uncapped commission','Company vehicle','Mobile allowance','Quarterly bonuses'],deadline:'25 June 2025',experience:'2+ years',openings:8},
+  {id:3,title:'Data Entry Clerk',company:'Govt of Balochistan',location:'Quetta',type:'Part-time',cat:'Government',salary:'22,000–28,000 PKR',logo:'🏛️',badge:'Govt',posted:'5 days ago',desc:'Support data management operations for the provincial records department. Ensure accurate entry, storage, and retrieval of official documents.',reqs:['Minimum Matric or Intermediate','Typing speed 40+ WPM','Basic MS Office skills','Attention to detail'],offers:['Pensionable position','Medical facility','Provident fund','Public holidays'],deadline:'10 July 2025',experience:'Fresh welcome',openings:12},
+  {id:4,title:'Registered Nurse',company:'CMH Quetta',location:'Quetta',type:'Full-time',cat:'Healthcare',salary:'55,000–75,000 PKR',logo:'🏥',badge:'',posted:'1 week ago',desc:'Provide high-quality patient care in a busy hospital environment. Work alongside experienced medical staff to deliver compassionate nursing services.',reqs:['BSN or RN qualification','NCLEX or equivalent certification','2+ years clinical experience','Night shifts required'],offers:['Accommodation provided','Night allowance','Annual leave','Professional development'],deadline:'20 June 2025',experience:'2+ years',openings:3},
+  {id:5,title:'Accounts Officer',company:'Ali & Sons Ltd',location:'Karachi',type:'Full-time',cat:'Finance',salary:'50,000–65,000 PKR',logo:'💰',badge:'',posted:'4 days ago',desc:'Manage day-to-day financial transactions, prepare monthly reports, and assist in annual audits for a growing trading company.',reqs:['B.Com or ACCA Part-qualified','3+ years in accounts','QuickBooks or Tally proficiency','Tax compliance knowledge'],offers:['Market-competitive salary','EOBI & social security','Annual bonus','Learning opportunities'],deadline:'30 June 2025',experience:'3+ years',openings:1},
+];
+
+const cats=[
+  {icon:'ti-device-laptop',name:'IT & Tech',count:'142 jobs'},
+  {icon:'ti-school',name:'Education',count:'89 jobs'},
+  {icon:'ti-building-arch',name:'Government',count:'203 jobs'},
+  {icon:'ti-chart-line',name:'Sales',count:'76 jobs'},
+  {icon:'ti-heart-rate-monitor',name:'Healthcare',count:'118 jobs'},
+  {icon:'ti-cash',name:'Finance',count:'55 jobs'},
+  {icon:'ti-speakerphone',name:'Marketing',count:'43 jobs'},
+  {icon:'ti-truck',name:'Logistics',count:'67 jobs'},
+  {icon:'ti-tools',name:'Engineering',count:'91 jobs'},
+  {icon:'ti-chef-hat',name:'Hospitality',count:'38 jobs'},
+  {icon:'ti-scissors',name:'Skilled Trades',count:'52 jobs'},
+  {icon:'ti-users',name:'HR & Admin',count:'44 jobs'},
+];
+
+function renderFeatured(){
+  const el=document.getElementById('featured-jobs');
+  el.innerHTML=jobs.slice(0,4).map(j=>`
+    <div class="job-card" onclick="openDetail(${j.id})">
+      <div class="job-card-top">
+        <div class="company-logo">${j.logo}</div>
+        ${j.badge?`<span class="job-badge ${j.badge==='Urgent'?'urgent':''}">${j.badge}</span>`:''}
+      </div>
+      <div class="job-title">${j.title}</div>
+      <div class="job-company">${j.company}</div>
+      <div class="job-meta">
+        <span><i class="ti ti-map-pin" aria-hidden="true"></i>${j.location}</span>
+        <span><i class="ti ti-clock" aria-hidden="true"></i>${j.type}</span>
+      </div>
+      <div class="job-salary">${j.salary}</div>
+    </div>`).join('');
+}
+
+function renderJobList(){
+  const el=document.getElementById('all-jobs-list');
+  el.innerHTML=jobs.map(j=>`
+    <div class="job-list-card" onclick="openDetail(${j.id})">
+      <div style="font-size:32px">${j.logo}</div>
+      <div class="job-list-info">
+        <div class="job-title">${j.title}</div>
+        <div class="job-company" style="font-size:13px;color:var(--muted);margin-bottom:6px">${j.company} • ${j.location}</div>
+        <div class="job-meta">
+          <span><i class="ti ti-briefcase" aria-hidden="true"></i>${j.cat}</span>
+          <span><i class="ti ti-clock" aria-hidden="true"></i>${j.type}</span>
+          <span><i class="ti ti-calendar" aria-hidden="true"></i>${j.posted}</span>
+        </div>
+      </div>
+      <div class="job-list-right">
+        <div class="job-salary" style="margin-bottom:8px">${j.salary}</div>
+        ${j.badge?`<div class="job-badge ${j.badge==='Urgent'?'urgent':''}" style="margin-bottom:8px">${j.badge}</div>`:''}
+        <button class="apply-btn-sm">Apply</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderCats(){
+  const el=document.getElementById('cat-grid');
+  el.innerHTML=cats.map(c=>`
+    <div class="cat-card" onclick="goPage('jobs')">
+      <div class="cat-icon"><i class="ti ${c.icon}" aria-hidden="true"></i></div>
+      <div class="cat-name">${c.name}</div>
+      <div class="cat-count">${c.count}</div>
+    </div>`).join('');
+}
+
+function openDetail(id){
+  const j=jobs[id];
+  document.getElementById('d-title').textContent=j.title;
+  document.getElementById('d-company').textContent=`${j.company} • ${j.location}`;
+  document.getElementById('d-tags').innerHTML=[j.type,j.cat,j.badge].filter(Boolean).map(t=>`<span class="detail-tag">${t}</span>`).join('');
+  document.getElementById('d-desc').textContent=j.desc;
+  document.getElementById('d-reqs').innerHTML=j.reqs.map(r=>`<li>${r}</li>`).join('');
+  document.getElementById('d-offers').innerHTML=j.offers.map(o=>`<li>${o}</li>`).join('');
+  document.getElementById('d-sidebar').innerHTML=`
+    <div style="font-size:13px;font-weight:500;color:var(--brand);margin-bottom:10px">Job Overview</div>
+    <div class="sidebar-row"><span class="sidebar-label">Salary</span><span class="sidebar-val">${j.salary}</span></div>
+    <div class="sidebar-row"><span class="sidebar-label">Experience</span><span class="sidebar-val">${j.experience}</span></div>
+    <div class="sidebar-row"><span class="sidebar-label">Openings</span><span class="sidebar-val">${j.openings}</span></div>
+    <div class="sidebar-row"><span class="sidebar-label">Deadline</span><span class="sidebar-val">${j.deadline}</span></div>
+    <div class="sidebar-row"><span class="sidebar-label">Posted</span><span class="sidebar-val">${j.posted}</span></div>`;
+  goPage('detail');
+}
+
+function goPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b=>b.classList.remove('active'));
+  const nb=document.getElementById('nav-'+p);
+  if(nb)nb.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function showToast(msg){
+  const existing=document.querySelector('.toast');
+  if(existing)existing.remove();
+  const t=document.createElement('div');
+  t.className='toast';
+  t.innerHTML=`<i class="ti ti-circle-check" aria-hidden="true"></i> ${msg}`;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3500);
+}
+
+function switchAuth(mode){
+  const isSignup=mode==='signup';
+  document.getElementById('tab-signin').classList.toggle('active',!isSignup);
+  document.getElementById('tab-signup').classList.toggle('active',isSignup);
+  document.getElementById('auth-name-row').style.display=isSignup?'grid':'none';
+  document.getElementById('confirm-row').style.display=isSignup?'block':'none';
+  document.getElementById('role-row').style.display=isSignup?'flex':'none';
+  document.getElementById('auth-submit-btn').textContent=isSignup?'Create Account':'Sign In';
+}
+
+function setRole(el,role){
+  document.querySelectorAll('.role-tab').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+renderFeatured();
+renderJobList();
+renderCats();
+</script>
+
+<script>
+  // =============================================
+  // GOOGLE SHEETS INTEGRATION
+  // Apna Apps Script URL yahan paste karein:
+  // =============================================
+  const SHEET_URL = "https://script.google.com/macros/s/AKfycbwrq8EG4Rn3iTw_ciKAB5I_30yon988ZhJxmZYLqsVIDLaHklI94792UeSb1Uf_7pqu/exec";
+  // =============================================
+
+  async function sendToSheet(data) {
+    try {
+      await fetch(SHEET_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      return true;
+    } catch(e) {
+      console.error("Sheet error:", e);
+      return false;
+    }
+  }
+
+  // --- JOB POST FORM ---
+  async function submitJobToSheet() {
+    const title = document.getElementById("pj-title").value.trim();
+    const company = document.getElementById("pj-company").value.trim();
+    const email = document.getElementById("pj-contact-email").value.trim();
+
+    if (!title || !company || !email) {
+      showToast("⚠️ Job Title, Company, aur Email zaroor bharein!");
+      return;
+    }
+
+    const data = {
+      sheet: "Jobs",
+      timestamp: new Date().toLocaleString("en-PK", {timeZone:"Asia/Karachi"}),
+      jobTitle: title,
+      company: company,
+      location: document.getElementById("pj-location").value,
+      category: document.getElementById("pj-category").value,
+      jobType: document.getElementById("pj-type").value,
+      salaryMin: document.getElementById("pj-salary-min").value,
+      salaryMax: document.getElementById("pj-salary-max").value,
+      description: document.getElementById("pj-desc").value,
+      requirements: document.getElementById("pj-reqs").value,
+      contactName: document.getElementById("pj-contact-name").value,
+      contactEmail: email,
+      deadline: document.getElementById("pj-deadline").value
+    };
+
+    const btn = event.target;
+    btn.textContent = "Saving...";
+    btn.disabled = true;
+
+    const ok = await sendToSheet(data);
+    btn.textContent = "Publish Job Listing";
+    btn.disabled = false;
+
+    if (ok) {
+      showToast("✅ Job Google Sheet mein save ho gayi!");
+      // Form clear
+      ["pj-title","pj-company","pj-location","pj-salary-min","pj-salary-max","pj-desc","pj-reqs","pj-contact-name","pj-contact-email","pj-deadline"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+    } else {
+      showToast("❌ Error! SHEET_URL check karein.");
+    }
+  }
+
+  // --- CONTACT FORM ---
+  async function submitContactToSheet() {
+    const name = document.getElementById("ct-name").value.trim();
+    const email = document.getElementById("ct-email").value.trim();
+    const msg = document.getElementById("ct-message").value.trim();
+
+    if (!name || !email || !msg) {
+      showToast("⚠️ Naam, Email, aur Message zaroor likhein!");
+      return;
+    }
+
+    const data = {
+      sheet: "Contact",
+      timestamp: new Date().toLocaleString("en-PK", {timeZone:"Asia/Karachi"}),
+      name: name,
+      email: email,
+      subject: document.getElementById("ct-subject").value,
+      message: msg
+    };
+
+    const btn = event.target;
+    btn.textContent = "Bhej raha hai...";
+    btn.disabled = true;
+
+    const ok = await sendToSheet(data);
+    btn.textContent = "Send Message";
+    btn.disabled = false;
+
+    if (ok) {
+      showToast("✅ Message Google Sheet mein record ho gaya!");
+      ["ct-name","ct-email","ct-message"].forEach(id => {
+        document.getElementById(id).value = "";
+      });
+    } else {
+      showToast("❌ Error! SHEET_URL check karein.");
+    }
+  }
+
+  // --- APPLY NOW ---
+  async function submitApplicationToSheet() {
+    const currentJob = jobs[currentJobId] || {};
+    const data = {
+      sheet: "Applications",
+      timestamp: new Date().toLocaleString("en-PK", {timeZone:"Asia/Karachi"}),
+      jobTitle: currentJob.title || "Unknown",
+      company: currentJob.company || "Unknown",
+      location: currentJob.location || "",
+      applicantNote: "Applied via website"
+    };
+
+    const btn = event.target;
+    btn.textContent = "Applying...";
+    btn.disabled = true;
+
+    const ok = await sendToSheet(data);
+    btn.textContent = "Apply Now";
+    btn.disabled = false;
+
+    if (ok) {
+      showToast("✅ Application Google Sheet mein record ho gayi!");
+    } else {
+      showToast("❌ Error! SHEET_URL check karein.");
+    }
+  }
+</script>
+
+</body>
+</html>
